@@ -72,7 +72,3 @@ def main() -> int:
         else:
             print(f"Ошибка: {exc}", file=sys.stderr)
         return 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())

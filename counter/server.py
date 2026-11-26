@@ -16,7 +16,7 @@ def create_app(counter: VisitCounter, debug: bool = False) -> FastAPI:
     @app.exception_handler(Exception)
     def handle_unexpected_error(_: Request, exc: Exception) -> JSONResponse:
         if debug:
-            traceback.print_exc()
+            traceback.print_exception(type(exc), exc, exc.__traceback__)
         return JSONResponse(status_code=500, content={"error": "Внутренняя ошибка сервера"})
 
     def get_ip(request: Request) -> str:
